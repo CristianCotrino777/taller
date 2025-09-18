@@ -1,0 +1,103 @@
+{
+  "info": {
+    "name": "Micrositio API",
+    "_postman_id": "a1111111-b222-4333-8444-555555555555",
+    "description": "Colecci\u00f3n para probar el backend del micrositio",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "GET /api/profile",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/profile"
+      }
+    },
+    {
+      "name": "GET /api/items",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/items"
+      }
+    },
+    {
+      "name": "GET /api/items?q=javascript",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/items?q=javascript"
+      }
+    },
+    {
+      "name": "GET /api/items/:id",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/items/1"
+      }
+    },
+    {
+      "name": "POST /api/items",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Refactoring\",\n  \"author\": \"Martin Fowler\",\n  \"year\": 1999,\n  \"imageUrl\": \"https://covers.openlibrary.org/b/id/9251861-L.jpg\",\n  \"videoUrl\": \"https://www.youtube.com/embed/NllZ8pKqf9o\",\n  \"description\": \"T\\u00e9cnicas para mejorar el dise\\u00f1o del c\\u00f3digo.\"\n}"
+        },
+        "url": "{{baseUrl}}/api/items"
+      }
+    },
+    {
+      "name": "PUT /api/items/:id",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Clean Code (edici\\u00f3n actualizada)\"\n}"
+        },
+        "url": "{{baseUrl}}/api/items/1"
+      }
+    },
+    {
+      "name": "DELETE /api/items/:id",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/api/items/1"
+      }
+    },
+    {
+      "name": "POST /api/contact",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Estudiante\",\n  \"email\": \"test@example.com\",\n  \"message\": \"Hola, este es un mensaje de prueba.\"\n}"
+        },
+        "url": "{{baseUrl}}/api/contact"
+      }
+    },
+    {
+      "name": "GET /api/items/ai/recommendations",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/items/ai/recommendations?q=javascript"
+      }
+    }
+  ]
+}

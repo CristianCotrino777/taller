@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"/>
+  <title>Micrositio | Home</title>
+  <link rel="stylesheet" href="./css/styles.css"/>
+</head>
+<body>
+<header>
+  <nav>
+    <a href="./index.html">Home</a>
+    <a href="./catalog.html">Catálogo</a>
+    <a href="./contact.html">Contacto</a>
+    <a href="./map.html">Mapa</a>
+    <a href="./smart.html">Sección Inteligente</a>
+  </nav>
+</header>
+<main>
+  <h1>Presentación</h1>
+  <div id="profile"></div>
+
+  <h2>Proyectos y Skills</h2>
+  <ul id="skills"></ul>
+</main>
+<footer><small>© Micrositio Estudiante</small></footer>
+<script type="module">
+  import { API } from './js/api.js';
+  const profile = await API.get('/api/profile');
+  document.getElementById('profile').innerHTML = `
+    <div class="card">
+      <img src="./assets/profile.png" alt="foto" style="width:140px;height:140px;object-fit:cover;border-radius:50%"/>
+      <h3>${profile?.name || ''}</h3>
+      <p>${profile?.title || ''}</p>
+      <p>${profile?.bio || ''}</p>
+      <p>Contacto: <a href="mailto:${profile?.email}">${profile?.email}</a> | ${profile?.phone || ''}</p>
+    </div>`;
+  const skills = (profile?.skills || '').split(',').filter(Boolean);
+  document.getElementById('skills').innerHTML = skills.map(s => `<li>${s}</li>`).join('');
+</script>
+</body>
+</html>

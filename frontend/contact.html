@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"/>
+  <title>Contacto</title>
+  <link rel="stylesheet" href="./css/styles.css"/>
+</head>
+<body>
+<header>
+  <nav>
+    <a href="./index.html">Home</a>
+    <a href="./catalog.html">Catálogo</a>
+    <a href="./contact.html">Contacto</a>
+    <a href="./map.html">Mapa</a>
+    <a href="./smart.html">Sección Inteligente</a>
+  </nav>
+</header>
+<main>
+  <h1>Contacto</h1>
+  <form id="f">
+    <label>Nombre</label>
+    <input id="name" required minlength="2" />
+    <label>Email</label>
+    <input id="email" type="email" required />
+    <label>Mensaje</label>
+    <textarea id="message" required minlength="5"></textarea>
+    <button type="submit">Enviar</button>
+    <p id="status"></p>
+  </form>
+</main>
+<script type="module" src="./js/contact.js"></script>
+</body>
+</html>
